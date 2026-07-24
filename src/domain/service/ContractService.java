@@ -16,7 +16,8 @@ public class ContractService {
         double parcelaB = contract.getTotalValue()/months;
         for (int i = 1; i <= months; i++){
 
-           installment = new Installment(contract.getDate().plusMonths(i),parcelaB + paymentService.interest(parcelaB,i)+ paymentService.paymentFee(parcelaB + paymentService.interest(parcelaB,i)));
+           installment = new Installment(contract.getDate().plusMonths(i),parcelaB + paymentService.interest(parcelaB,i) +
+                   paymentService.paymentFee(parcelaB + paymentService.interest(parcelaB,i)));
 
            contract.getInstallments().add(installment);
         }
